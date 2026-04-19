@@ -1,0 +1,42 @@
+:root {
+    --color-fondo: #F4F7F6;
+    --color-texto: #334155;
+    --color-acento: #22C55E; 
+    --color-morado: #A855F7;
+    --color-azul: #3B82F6;
+}
+
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--color-fondo); color: var(--color-texto); margin: 0; padding: 0; }
+.oculto { display: none !important; }
+
+#seccion-teoria { max-width: 800px; margin: 40px auto; padding: 20px; animation: aparecer 0.4s ease; }
+.nav-leccion { margin-bottom: 20px; }
+.btn-volver { background: white; color: #64748B; border: 1px solid #CBD5E1; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.titulo-principal { text-align: center; color: var(--color-azul); margin-bottom: 30px; font-size: 2rem; }
+
+.tarjeta-teoria { background: white; border-radius: 12px; border: 1px solid #E2E8F0; padding: 2px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.header-teoria { display: flex; align-items: center; gap: 10px; padding: 15px 20px; border-bottom: 1px solid #E2E8F0; }
+.punto-verde { width: 12px; height: 12px; background-color: var(--color-acento); border-radius: 50%; }
+.header-teoria h2 { font-size: 1.2rem; color: #0F172A; margin: 0; }
+
+.cuerpo-teoria { padding: 20px; background-color: #F8FAFC; margin: 10px; border-radius: 8px; border-left: 4px solid var(--color-morado); }
+.instruccion-badge { font-size: 0.85rem; color: #64748B; margin-bottom: 10px; text-transform: uppercase; font-weight: bold;}
+.texto-descripcion { font-size: 1.1rem; color: #1E293B; line-height: 1.6; white-space: pre-wrap; }
+
+.btn-gigante { background-color: var(--color-acento); color: white; border: none; padding: 15px; font-size: 1.2rem; font-weight: bold; border-radius: 8px; cursor: pointer; width: calc(100% - 20px); margin: 0 10px 10px 10px; transition: 0.2s; }
+.btn-gigante:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* Contenedor Interactivo */
+#seccion-actividad { max-width: 600px; margin: 50px auto; background: white; padding: 40px; border-radius: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-top: 8px solid var(--color-morado); animation: aparecer 0.4s ease; }
+.quiz-icono { font-size: 4rem; margin-bottom: 10px; }
+.quiz-titulo { color: var(--color-morado); font-size: 1.8rem; margin-bottom: 30px; text-align: center;}
+
+.pregunta-titulo { font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; color: #0F172A; line-height: 1.4;}
+.btn-opcion { display: block; width: 100%; margin: 10px 0; padding: 15px; border-radius: 10px; border: 2px solid #E2E8F0; background: white; font-size: 1.1rem; cursor: pointer; text-align: left; transition: 0.2s; font-weight: bold; color: #334155; }
+.btn-opcion:hover { border-color: var(--color-morado); background-color: #FAF5FF; color: var(--color-morado); }
+
+/* Inputs de Práctica */
+.input-practica { width: 100%; padding: 15px; border: 2px solid #CBD5E1; border-radius: 8px; margin-bottom: 15px; font-size: 1rem; outline: none; }
+.input-practica:focus { border-color: var(--color-azul); }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

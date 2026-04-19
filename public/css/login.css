@@ -1,0 +1,127 @@
+/* Variables de color (Sujetas a cambio por la paleta oficial de psicología) */
+:root {
+    --color-fondo: #F4F7F6; /* Gris muy claro, casi blanco */
+    --color-texto: #2C3E50; /* Azul oscuro, mejor contraste que el negro puro */
+    --color-boton: #4CAF50; /* Verde amable y claro */
+    --color-boton-hover: #45A049;
+    --color-secundario: #E0E0E0; /* Gris para botones de volver */
+    --color-error: #D32F2F; /* Rojo suave para alertas */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif; /* Tipografía clara y sin patines */
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.contenedor-principal {
+    background-color: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+    /* Transición suave para evitar saltos bruscos */
+    transition: all 0.3s ease-in-out; 
+}
+
+/* Control de vistas (Accesibilidad: Solo mostramos una cosa a la vez) */
+.seccion-activa {
+    display: block;
+    animation: aparecer 0.5s ease;
+}
+
+.seccion-oculta {
+    display: none;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tipografía */
+.titulo-bienvenida {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.titulo-login {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Botones */
+.boton-primario, .boton-secundario {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+}
+
+.boton-primario {
+    background-color: var(--color-boton);
+    color: white;
+}
+
+.boton-primario:hover {
+    background-color: var(--color-boton-hover);
+}
+
+.boton-secundario {
+    background-color: var(--color-secundario);
+    color: var(--color-texto);
+}
+
+/* Formulario */
+.grupo-input {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.grupo-input label {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    border: 2px solid #CCC;
+    border-radius: 10px;
+    outline: none;
+}
+
+.grupo-input input:focus {
+    border-color: var(--color-boton);
+}
+
+/* Manejo de errores */
+.mensaje-error {
+    color: var(--color-error);
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+.oculto {
+    display: none;
+}

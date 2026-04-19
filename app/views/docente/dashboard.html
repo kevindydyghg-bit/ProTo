@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Docente - ProTo</title>
+    <link rel="stylesheet" href="../../../public/css/docente.css">
+</head>
+<body>
+
+    <div class="layout-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-icon">⚡</span>
+                <h2>ProTo</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active">📊 Monitoreo</a>
+                <a href="#" class="nav-link">👥 Mis Alumnos</a>
+                <a href="gestor_actividades.html" class="nav-link">📝 Gestor Tareas</a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p id="nombre-docente" class="docente-nombre">Cargando...</p>
+                <button id="btn-cerrar-sesion" class="logout-link">Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-titles">
+                    <h1>Monitoreo en Tiempo Real</h1>
+                    <p>Vista general del grupo</p>
+                </div>
+            </header>
+
+            <div id="grid-alumnos" class="grid-alumnos">
+                </div>
+        </main>
+    </div>
+
+    <script src="../../../public/js/docente.js"></script>
+</body>
+</html>

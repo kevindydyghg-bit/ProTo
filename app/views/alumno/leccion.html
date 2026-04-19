@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Aprendizaje - Edu Integral</title>
+    <link rel="stylesheet" href="/public/css/leccion.css">
+</head>
+<body>
+
+    <main id="seccion-teoria">
+        <nav class="nav-leccion">
+            <button onclick="window.location.href='/app/views/alumno/app_alumno.html'" class="btn-volver">← Volver al Horario</button>
+        </nav>
+
+        <h1 id="materia-titulo" class="titulo-principal">Cargando...</h1>
+        
+        <div class="tarjeta-teoria">
+            <div class="header-teoria">
+                <span class="punto-verde"></span>
+                <h2 id="actividad-titulo">...</h2>
+            </div>
+            
+            <div class="cuerpo-teoria">
+                <p class="instruccion-badge">Instrucciones del maestro:</p>
+                <div id="actividad-descripcion" class="texto-descripcion"></div>
+            </div>
+
+            <button class="btn-gigante" id="btn-iniciar-actividad">Continuar a la Actividad</button>
+        </div>
+    </main>
+
+    <section id="seccion-actividad" class="oculto">
+        <div class="quiz-card">
+            <div class="quiz-icono" id="icono-actividad">🧠</div>
+            <h2 class="quiz-titulo" id="titulo-tipo-actividad">Cargando...</h2>
+            
+            <div id="contenedor-interactivo" style="text-align: left;"></div>
+        </div>
+    </section>
+
+    <script src="/public/js/leccion.js"></script>
+</body>
+</html>

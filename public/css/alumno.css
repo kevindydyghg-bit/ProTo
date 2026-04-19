@@ -1,0 +1,53 @@
+:root {
+    --bg-main: #0B0F19; /* Si prefieres claro, cámbialo a #F8FAFC. Usaré el oscuro base de DEV.F adaptado */
+    --bg-main: #F4F7F6; /* Ajustado a tu paleta clara */
+    --sidebar: #0F172A;
+    --card-bg: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #64748B;
+    --accent: #4F46E5; /* Morado/Azul vibrante de DEV.F */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body { background-color: var(--bg-main); color: var(--text-primary); }
+.layout-container { display: flex; height: 100vh; overflow: hidden; }
+
+/* Sidebar Minimalista */
+.sidebar { width: 220px; background-color: var(--sidebar); display: flex; flex-direction: column; }
+.sidebar-header { padding: 2rem; }
+.logo-icon { color: white; font-weight: bold; font-size: 1.5rem; background: var(--accent); padding: 5px 10px; border-radius: 8px; }
+.sidebar-nav { flex-grow: 1; padding: 1rem 0; }
+.nav-link { display: block; padding: 1rem 2rem; color: #94A3B8; text-decoration: none; font-size: 0.95rem; }
+.nav-link.active { background-color: rgba(79, 70, 229, 0.2); color: white; border-left: 4px solid var(--accent); }
+.sidebar-footer { padding: 2rem; text-align: center; }
+.avatar-alumno { width: 45px; height: 45px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold; }
+.logout-link { background: none; border: none; color: #FCA5A5; cursor: pointer; }
+
+/* Main Content */
+.main-content { flex-grow: 1; padding: 3rem 4rem; overflow-y: auto; }
+
+/* Banner */
+.banner-curso { background: linear-gradient(135deg, #1E1B4B 0%, #4C1D95 100%); border-radius: 20px; padding: 3rem; color: white; margin-bottom: 3rem; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.badge { background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; display: inline-block; }
+.banner-curso h1 { font-size: 2.5rem; margin-bottom: 5px; }
+.banner-curso p { color: #DDD6FE; font-size: 1.1rem; }
+
+.seccion-titulo { margin-bottom: 1.5rem; }
+.seccion-titulo h2 { font-size: 1.5rem; color: var(--text-primary); }
+.seccion-titulo p { color: var(--text-secondary); }
+
+/* Tarjetas de Materia */
+.modulos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+.card-materia { background: var(--card-bg); border-radius: 16px; padding: 1.5rem; border: 1px solid #E2E8F0; transition: transform 0.2s, box-shadow 0.2s; }
+.card-materia:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 1rem; }
+.card-header h3 { font-size: 1.2rem; color: #0F172A; }
+.pill-count { background: #EEF2FF; color: var(--accent); padding: 4px 10px; border-radius: 10px; font-weight: bold; font-size: 0.85rem; }
+
+.lista-actividades { list-style: none; }
+.item-actividad { margin-bottom: 0.5rem; }
+.link-actividad { display: flex; align-items: center; text-decoration: none; color: var(--text-secondary); padding: 8px; border-radius: 8px; transition: 0.2s; }
+.link-actividad:hover { background: #F8FAFC; color: var(--accent); }
+.icono-act { margin-right: 10px; font-size: 1.2rem; }

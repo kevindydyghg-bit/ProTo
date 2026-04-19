@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar Actividad - ProTo</title>
+    <link rel="stylesheet" href="/public/css/docente.css">
+    <style>
+        .sidebar { background-color: #0F172A; } 
+        .logo-icon { background-color: #3B82F6; color: white; border-radius: 50%; padding: 5px 10px; font-size: 1rem; }
+        .main-content { background-color: #F8FAFC; padding: 2rem 3rem; }
+        .page-title { font-size: 1.8rem; color: #0F172A; margin-bottom: 0.2rem; }
+        .page-subtitle { color: #64748B; margin-bottom: 2rem; }
+
+        .form-container { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); border: 1px solid #E2E8F0; margin-bottom: 2rem;}
+        .form-header h2 { font-size: 1.4rem; color: #0F172A; margin-bottom: 1.5rem; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .form-col-2 { grid-column: span 2; }
+        .form-col-4 { grid-column: span 4; }
+
+        .form-group label { display: block; font-size: 0.9rem; color: #334155; margin-bottom: 0.5rem; font-weight:bold;}
+        .form-control { width: 100%; padding: 0.8rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.95rem; outline: none; }
+        .form-control:focus { border-color: #3B82F6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        textarea.form-control { min-height: 120px; resize: vertical; }
+
+        .form-actions { display: flex; justify-content: flex-end; margin-top: 1rem; gap: 10px;}
+        .btn-submit { background-color: #2563EB; color: white; padding: 0.8rem 2rem; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-submit:hover { background-color: #1D4ED8; }
+        .btn-cancelar { background-color: #94A3B8; color: white; padding: 0.8rem 2rem; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; display: none;}
+
+        .mensaje-feedback { margin-top: 1rem; padding: 1rem; border-radius: 8px; display: none; font-weight: bold; }
+        .exito { background-color: #DCFCE7; color: #166534; display: block; }
+        .error { background-color: #FEF2F2; color: #DC2626; display: block; }
+
+        /* Estilos Tabla CRUD */
+        .tabla-crud { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; border: 1px solid #E2E8F0; }
+        .tabla-crud th { background: #F1F5F9; color: #475569; padding: 1rem; text-align: left; font-size: 0.9rem; }
+        .tabla-crud td { padding: 1rem; border-bottom: 1px solid #E2E8F0; color: #334155; font-size: 0.95rem; }
+        .btn-edit { background: #F59E0B; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-right: 5px;}
+        .btn-delete { background: #EF4444; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="layout-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><span class="logo-icon">EI</span><h2>Edu Integral</h2></div>
+            <nav class="sidebar-nav">
+                <a href="/app/views/docente/dashboard.html" class="nav-link">Panel docente</a>
+                <a href="/app/views/docente/gestor_actividades.html" class="nav-link active">Publicar actividad</a>
+                <a href="/app/views/docente/gestor_alumnos.html" class="nav-link">👥 Registrar Alumno</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p id="nombre-docente" class="docente-nombre">Cargando...</p>
+                <button id="btn-cerrar-sesion" class="logout-link">Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h1 class="page-title">Gestión de Actividades</h1>
+            <p class="page-subtitle">Crea, edita o elimina el contenido para tus alumnos.</p>
+
+            <div class="form-container">
+                <div class="form-header"><h2 id="titulo-form">Nueva actividad</h2></div>
+
+                <form id="form-actividad">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Materia</label>
+                            <input type="text" id="materia" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Unidad</label>
+                            <select id="unidad" class="form-control" required>
+                                <option value="Unidad 1">Unidad 1</option>
+                                <option value="Unidad 2">Unidad 2</option>
+                                <option value="Unidad 3">Unidad 3</option>
+                                <option value="Unidad 4">Unidad 4</option>
+                                <option value="Unidad 5">Unidad 5</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo</label>
+                            <select id="tipo" class="form-control" required>
+                                <option value="" disabled selected>Selecciona...</option>
+                                <option value="Lectura">Lectura (Solo teoría)</option>
+                                <option value="Quiz">Quiz (Preguntas y opciones)</option>
+                                <option value="Practica">Práctica (Entregable)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Día de aplicación</label>
+                            <select id="dia" class="form-control" required>
+                                <option value="Lunes">Lunes</option>
+                                <option value="Martes">Martes</option>
+                                <option value="Miércoles">Miércoles</option>
+                                <option value="Jueves">Jueves</option>
+                                <option value="Viernes">Viernes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group form-col-2">
+                            <label>Nombre de la actividad</label>
+                            <input type="text" id="nombre_actividad" class="form-control" required>
+                        </div>
+                        <div class="form-group form-col-2">
+                            <label>Fecha límite</label>
+                            <input type="datetime-local" id="fecha_limite" class="form-control" required>
+                        </div>
+
+                        <div class="form-group form-col-4">
+                            <label>Descripción / Teoría base</label>
+                            <textarea id="descripcion" class="form-control" required></textarea>
+                        </div>
+
+                        <div id="contenedor-dinamico" class="form-group form-col-4" style="background: #F1F5F9; padding: 1.5rem; border-radius: 10px; display: none;">
+                        </div>
+                    </div>
+
+                    <div id="mensaje-feedback" class="mensaje-feedback"></div>
+
+                    <div class="form-actions">
+                        <button type="button" id="btn-cancelar" class="btn-cancelar">Cancelar Edición</button>
+                        <button type="submit" id="btn-guardar" class="btn-submit">Guardar actividad</button>
+                    </div>
+                </form>
+            </div>
+
+            <h2 class="page-title" style="margin-bottom: 1rem; font-size:1.5rem;">Actividades Publicadas</h2>
+            <table class="tabla-crud">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Materia</th>
+                        <th>Actividad</th>
+                        <th>Unidad</th>
+                        <th>Tipo</th>
+                        <th>Día</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-actividades-tbody">
+                    </tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="/public/js/gestor_actividades.js"></script>
+</body>
+</html>
